@@ -1,9 +1,13 @@
-export default function WordInput({ char, setChar, handleSubmit}) {
+export default function WordInput({ char, setChar, handleSubmit }) {
   return (
     <form
       className="flex flex-col"
       onSubmit={(e) => {
         e.preventDefault();
+        if (char.length != 5) {
+          window.alert("atleat 5 words");
+          return;
+        }
         setChar("");
         handleSubmit();
       }}
